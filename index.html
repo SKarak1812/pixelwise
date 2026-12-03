@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PixelWise Web Solutions | Websites, SEO and AI automation</title>
+<meta name="description" content="PixelWise Web Solutions builds fast websites, SEO and AI automations for coaching institutes, clinics and small businesses.">
+<meta property="og:title" content="PixelWise Web Solutions">
+<meta property="og:description" content="Websites, SEO and AI automations that bring you enquiries and follow them up for you.">
+<meta property="og:image" content="https://skarak1812.github.io/pixelwise/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+<style>
+:root{--bg:#FAF6F0;--ink:#1D1B1A;--soft:#5C5750;--line:#E7DED2;--card:#FFFFFF;--pine:#163331;--pine2:#0F2624;--or:#E8834A;--or2:#C4612E;--cream:#F6EDE2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;margin:0;line-height:1.08;text-wrap:balance;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,42px);font-weight:600}h3{font-size:19px;font-weight:600}
+a{color:inherit}.wrap{max-width:1180px;margin:0 auto}.band{padding:clamp(48px,7vw,104px) max(5vw,18px)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;background:var(--or);color:#1D1B1A;font:600 16px Lexend,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{background:#F09A66;transform:translateY(-1px)}.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--pine) 92%,transparent);backdrop-filter:blur(10px);color:var(--cream)}
+.nav .wrap{display:flex;align-items:center;gap:22px;padding:12px max(5vw,18px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 19px/1 Lexend,sans-serif;letter-spacing:.06em;margin-right:auto}
+.brand svg{width:30px;height:36px}
+.nav nav{display:flex;gap:20px;flex-wrap:wrap}.nav nav a{text-decoration:none;font-weight:500;opacity:.85;padding:8px 0}.nav nav a:hover{opacity:1;color:var(--or)}
+.nav .btn{min-height:40px;padding:0 18px;font-size:15px}
+@media(max-width:720px){.nav nav{display:none}}
+
+.hero{background:radial-gradient(120% 90% at 80% 30%,#1F4542 0%,var(--pine) 45%,var(--pine2) 100%);color:var(--cream);padding-top:clamp(36px,5vw,72px);padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,66px);font-weight:600}
+.hero p.lead{font-size:clamp(17px,1.5vw,19px);color:#C9D6D2;max-width:52ch;margin:22px 0 30px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin:38px 0 clamp(36px,5vw,72px);padding:0;list-style:none;color:#C9D6D2;font-size:15px}
+.facts b{display:block;font:600 22px Lexend,sans-serif;color:var(--cream)}
+.stage{position:relative;aspect-ratio:1/1.02;max-height:600px;width:100%;cursor:grab;touch-action:none}
+.stage:active{cursor:grabbing}.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.stage .hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-size:13px;color:#9FB4AF;white-space:nowrap}
+.stage .fallback{position:absolute;inset:18%;display:grid;place-items:center}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{max-height:380px;order:2}.facts{margin-bottom:8px}}
+
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:36px}
+.svc article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.svc .ic{width:46px;height:46px;border-radius:14px;background:color-mix(in srgb,var(--or) 16%,transparent);display:grid;place-items:center}
+.svc .ic svg{width:24px;height:24px;stroke:var(--or2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.svc p{margin:0;color:var(--soft)}.intro{color:var(--soft);max-width:60ch;margin:14px 0 0;font-size:17px}
+
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:36px}
+.plan{border-radius:20px;padding:28px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column}
+.plan.hot{background:var(--pine);color:var(--cream);border-color:var(--pine)}
+.plan .tag{align-self:flex-start;font-size:13px;font-weight:600;background:var(--or);color:#1D1B1A;border-radius:999px;padding:3px 10px;margin-bottom:12px}
+.plan .amt{font:600 32px Lexend,sans-serif;margin:10px 0 2px;white-space:nowrap}.plan .per{font-size:14px;opacity:.75}
+.plan ul{padding:0;margin:18px 0 0;list-style:none;display:grid;gap:8px;font-size:15.5px}
+.plan li{padding-left:24px;position:relative}.plan li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:6px;border-left:2px solid var(--or);border-bottom:2px solid var(--or);transform:rotate(-45deg)}
+.cur{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:3px;margin-top:22px}
+.cur button{border:0;background:none;color:inherit;font:600 15px Lexend,sans-serif;padding:8px 16px;border-radius:999px;cursor:pointer;min-height:40px}
+.cur button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.note{font-size:14px;color:var(--soft);margin-top:18px}
+
+.work{background:color-mix(in srgb,var(--or) 9%,var(--bg))}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;margin-top:36px}
+.case{background:var(--card);border-radius:22px;overflow:hidden;border:1px solid var(--line);text-decoration:none;display:flex;flex-direction:column;transition:transform .25s}
+.case:hover{transform:translateY(-4px)}
+.case img{width:100%;aspect-ratio:1200/630;object-fit:cover;display:block}
+.case div.txt{padding:22px 24px 26px}.case p{color:var(--soft);margin:8px 0 14px}.case span{font-weight:600;color:var(--or2)}
+
+.steps{list-style:none;padding:0;margin:36px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:26px}
+.steps li{border-top:3px solid var(--or);padding-top:16px}.steps p{margin:6px 0 0;color:var(--soft);font-size:15.5px}
+.steps small{display:block;font:600 14px Lexend,sans-serif;color:var(--or2);margin-bottom:4px}
+
+.audit{background:var(--pine);color:var(--cream)}
+.audit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,70px);align-items:start}
+.audit p{color:#C9D6D2}.audit ul{color:#C9D6D2;padding-left:20px}
+form{background:var(--pine2);border-radius:22px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,select,textarea{font:16px "Instrument Sans",sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid #2E4F4B;background:#0B1D1B;color:var(--cream);width:100%}
+textarea{min-height:96px;resize:vertical}.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.ok{grid-column:2;display:none;background:#0B1D1B;border-radius:14px;padding:18px;border:1.5px solid var(--or)}
+.ok pre{white-space:pre-wrap;font:14px/1.5 "Instrument Sans",sans-serif;margin:10px 0 14px;color:var(--cream)}
+.ok .btn.ghost{color:var(--cream)}
+@media(max-width:760px){.audit .wrap{grid-template-columns:minmax(0,1fr)}.ok{grid-column:1}}
+@media(max-width:480px){.row2{grid-template-columns:minmax(0,1fr)}}
+
+footer{background:var(--pine2);color:#9FB4AF;padding:34px max(5vw,18px);font-size:14.5px}
+footer .wrap{display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+footer a{color:var(--cream);text-decoration:none}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top" aria-label="PixelWise home">
+    <svg viewBox="0 0 60 72" aria-hidden="true"><path d="M6 4 L18 12 Q30 8 42 12 L54 4 Q58 14 58 26 V52 Q58 70 38 70 H22 Q2 70 2 52 V26 Q2 14 6 4Z" fill="#E8834A"/><path d="M12 24 Q20 16 27 25 Q20 32 12 24Z" fill="#FAF6F0"/><path d="M48 24 Q40 16 33 25 Q40 32 48 24Z" fill="#FAF6F0"/><circle cx="20" cy="24.5" r="3" fill="#1D1B1A"/><circle cx="40" cy="24.5" r="3" fill="#1D1B1A"/><path d="M30 28 L27 33 H33Z" fill="#1D1B1A" opacity=".8"/><path d="M42 44 Q46 58 36 64" fill="none" stroke="#FAF6F0" stroke-width="4" stroke-linecap="round"/></svg>
+    PIXELWISE</a>
+  <nav aria-label="Main"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#work">Work</a><a href="#process">Process</a></nav>
+  <a class="btn" href="#audit">Free audit</a>
+</div></header>
+
+<main>
+<section class="band hero" id="top"><div class="wrap">
+  <div>
+    <h1>Websites that bring you enquiries, and follow them up for you.</h1>
+    <p class="lead">PixelWise builds fast websites, SEO and AI automations for coaching institutes, clinics and growing businesses. Every enquiry gets an instant reply and a follow-up, so your team only calls people who are ready to talk.</p>
+    <div class="ctas"><a class="btn" href="#audit">Get a free website audit</a><a class="btn ghost" href="#work">See our work</a></div>
+    <ul class="facts"><li><b>7 days</b>to launch a starter site</li><li><b>24/7</b>automated enquiry replies</li><li><b>360°</b>3D product views</li></ul>
+  </div>
+  <div class="stage" id="owl" role="img" aria-label="A 3D pixel owl, the PixelWise mascot. Drag to spin it 360 degrees.">
+    <div class="fallback" id="owlFallback"></div>
+    <span class="hint">Drag to spin the owl 360°</span>
+  </div>
+</div></section>
+
+<section class="band" id="services"><div class="wrap">
+  <h2>What we build</h2>
+  <p class="intro">One small studio for the whole journey: getting found, looking trustworthy, and turning enquiries into admissions or bookings.</p>
+  <div class="svc" id="svc"></div>
+</div></section>
+
+<section class="band" id="pricing" style="padding-top:0"><div class="wrap">
+  <h2>Clear prices, no surprises</h2>
+  <p class="intro">Fixed packages with 50% upfront and 50% before launch. Your domain and hosting stay in your own name.</p>
+  <div class="cur" role="group" aria-label="Currency"><button aria-pressed="true" data-c="in">₹ India</button><button aria-pressed="false" data-c="us">$ International</button></div>
+  <div class="prices" id="prices"></div>
+  <p class="note">Two rounds of revisions are included in every package. Domain and hosting are billed at cost.</p>
+</div></section>
+
+<section class="band work" id="work"><div class="wrap">
+  <h2>Recent builds</h2>
+  <p class="intro">Concept builds for fictional brands, made to show what a site can do beyond a template. Both are live, so open them on your phone too.</p>
+  <div class="cases">
+    <a class="case" href="https://skarak1812.github.io/pixelwise-samples/dental/">
+      <img src="https://skarak1812.github.io/pixelwise-samples/og-dental.png" alt="Hale and Crown Dental Lab homepage with a 3D crown" loading="lazy" width="1200" height="630">
+      <div class="txt"><h3>Hale &amp; Crown Dental Lab</h3><p>A 3D crown you can rotate 360° and preview in any shade, live in the browser.</p><span>Open the live site</span></div>
+    </a>
+    <a class="case" href="https://skarak1812.github.io/pixelwise-samples/store/">
+      <img src="https://skarak1812.github.io/pixelwise-samples/og-store.png" alt="Nila and Neem store homepage with a 3D printed cloth" loading="lazy" width="1200" height="630">
+      <div class="txt"><h3>Nila &amp; Neem store</h3><p>A Next.js shop where every product has a 360° 3D view, with filters, stock levels and a working cart.</p><span>Open the live site</span></div>
+    </a>
+  </div>
+</div></section>
+
+<section class="band" id="process"><div class="wrap">
+  <h2>How a project runs</h2>
+  <ol class="steps" id="steps"></ol>
+</div></section>
+
+<section class="band audit" id="audit"><div class="wrap">
+  <div>
+    <h2>Get a free website and enquiry audit</h2>
+    <p>Tell us about your business. Within two working days we send a short video showing:</p>
+    <ul><li>what your website loses visitors on</li><li>how fast enquiries get a reply today</li><li>the one automation that would pay for itself first</li></ul>
+    <p>No call needed unless you want one.</p>
+  </div>
+  <form id="f" novalidate>
+    <div class="row2"><label>Your name<input id="n" name="name" required autocomplete="name"></label><label>Business name<input id="b" name="business" required autocomplete="organization"></label></div>
+    <div class="row2"><label>Phone or email<input id="c" name="contact" required></label><label>City<input id="ci" name="city" autocomplete="address-level2"></label></div>
+    <label>What do you run?<select id="t" name="type"><option>Coaching institute</option><option>Clinic or healthcare</option><option>Shop or e-commerce</option><option>Startup</option><option>Other</option></select></label>
+    <label>Website link, if you have one<input id="w" name="website" inputmode="url" placeholder="yourbusiness.in"></label>
+    <label>What would you like to fix?<textarea id="m" name="message" placeholder="For example: we get enquiries on Instagram but nobody follows up in time."></textarea></label>
+    <button class="btn" type="submit">Request my free audit</button>
+    <p id="err" role="alert" style="margin:0;color:#F4A97E;font-size:15px"></p>
+  </form>
+  <div class="ok" id="ok" aria-live="polite">
+    <b>Almost done.</b> Copy your request and send it to us on LinkedIn, where we reply fastest:
+    <pre id="msg"></pre>
+    <div class="ctas"><button class="btn" id="copy" type="button">Copy request</button><a class="btn ghost" href="https://www.linkedin.com/company/pixelwise-web-solns">Open PixelWise on LinkedIn</a></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> PixelWise Web Solutions, Bengaluru, India</span><span><a href="https://www.linkedin.com/company/pixelwise-web-solns">LinkedIn</a> &nbsp; <a href="https://skarak1812.github.io/pixelwise-samples/">Samples</a></span></div></footer>
+
+<script>
+{
+const ico={web:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/>',seo:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6M11 8v6"/>',bot:'<rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/>',flow:'<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H14a4 4 0 0 1 4 4v5.5M6 8.5V18"/>',cube:'<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>',care:'<path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/>'};
+const svc=[['web','Websites that convert','Fast, mobile-first sites with clear calls to action, WhatsApp buttons and enquiry forms that land in one place.'],['seo','Local and AI-search SEO','Google Business Profile, reviews and on-page fixes so parents and patients find you first, on Google and in AI answers.'],['bot','WhatsApp and website chatbots','Answer fees, timings and course questions instantly, day or night, and capture every lead.'],['flow','Enquiry follow-up automation','Every enquiry gets a reply in minutes and follow-ups for days, scored so your counsellors call the warmest first.'],['cube','3D and 360° product views','Let customers turn a product in their hands before they buy, right in the browser.'],['care','Care plans','Hosting, backups, security updates and small edits every month, so your site never goes stale.']];
+document.getElementById('svc').innerHTML=svc.map(([i,h,p])=>`<article><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ico[i]}</svg></div><h3>${h}</h3><p>${p}</p></article>`).join('');
+const plans=[{n:'Launch site',in:'₹14,999',us:'$600',pin:'one-time',pus:'one-time',f:['Up to 5 pages','WhatsApp button and enquiry form','Basic on-page SEO','Live in 7 days']},{n:'Enquiry engine',hot:1,in:'₹19,999',us:'$800',pin:'setup, then ₹2,999 a month',pus:'setup, then $100 a month',f:['WhatsApp or website chatbot','Every lead in one sheet or CRM','Automatic follow-up messages','Lead scoring for your callers']},{n:'Business site',in:'₹34,999',us:'$1,500',pin:'one-time',pus:'one-time',f:['8–12 pages you can edit yourself','Blog and Google Business Profile','Analytics set up','3D or 360° section on request']},{n:'Care plan',in:'₹2,999',us:'$120',pin:'a month, SEO retainer from ₹9,999',pus:'a month, SEO retainer from $400',f:['Hosting, backups and updates','3 hours of edits a month','Speed and SEO checks','Monthly report']}];
+const pr=document.getElementById('prices');
+const draw=c=>{pr.innerHTML=plans.map(p=>`<div class="plan${p.hot?' hot':''}">${p.hot?'<span class="tag">Most asked for</span>':''}<h3>${p.n}</h3><div class="amt">${p[c]}</div><div class="per">${c==='us'?p.pus:p.pin}</div><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')};
+draw('in');
+document.querySelectorAll('.cur button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.cur button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.c)}));
+const steps=[['Discovery','A 20-minute call, or just the audit form, to understand your goals.'],['Proposal','A fixed price and timeline. Work starts with a 50% advance.'],['Design and build','A first draft in days, then two rounds of changes with you.'],['Launch','Your site and automations go live; the balance is due before launch.'],['Care','Optional monthly care so everything keeps working and improving.']];
+document.getElementById('steps').innerHTML=steps.map(([h,p],i)=>`<li><small>Step ${i+1}</small><h3>${h}</h3><p>${p}</p></li>`).join('');
+document.getElementById('yr').textContent=new Date().getFullYear();
+const f=document.getElementById('f'),ok=document.getElementById('ok'),err=document.getElementById('err'),v=id=>document.getElementById(id).value.trim();
+f.addEventListener('submit',e=>{e.preventDefault();if(!v('n')||!v('b')||!v('c')){err.textContent='Add your name, business and a phone number or email to request the audit.';return}err.textContent='';
+const txt=`Free audit request\nName: ${v('n')}\nBusiness: ${v('b')} (${v('t')})\nCity: ${v('ci')||'-'}\nContact: ${v('c')}\nWebsite: ${v('w')||'none yet'}\nWhat to fix: ${v('m')||'-'}`;
+document.getElementById('msg').textContent=txt;f.style.display='none';ok.style.display='block';ok.scrollIntoView({block:'center'})});
+document.getElementById('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(document.getElementById('msg').textContent);e.target.textContent='Copied'}catch{e.target.textContent='Select the text above to copy'}});
+const fb=document.getElementById('owlFallback');fb.innerHTML=document.querySelector('.brand svg').outerHTML.replace('aria-hidden="true"','aria-hidden="true" style="width:60%;height:auto"');
+}
+</script>
+<script type="module" src="./owl3d.js"></script>
+</body>
+</html>
