@@ -198,7 +198,10 @@ const btn=document.getElementById('send');btn.disabled=true;btn.textContent='Sen
 const data={name:v('n'),business:v('b'),type:v('t'),city:v('ci'),contact:v('c'),website:v('w'),message:v('m'),hp:document.getElementById('hp').value};
 const done=ok=>{f.style.display='none';ok_.style.display='block';document.getElementById(ok?'sent':'fallback').hidden=false;ok_.scrollIntoView({block:'center'})};
 const ok_=ok;
-try{await fetch(API,{method:'POST',mode:'no-cors',body:new URLSearchParams(data)});done(true)}
+try{await new Promise((res,rej)=>{const name='pw'+Date.now(),fr=document.createElement('iframe');fr.name=name;fr.hidden=true;fr.title='form sink';document.body.appendChild(fr);
+const fm=document.createElement('form');fm.method='POST';fm.action=API;fm.target=name;fm.hidden=true;
+for(const[k,val]of Object.entries(data)){const i=document.createElement('input');i.type='hidden';i.name=k;i.value=val;fm.appendChild(i)}
+document.body.appendChild(fm);const t=setTimeout(()=>rej(new Error('timeout')),15000);fr.addEventListener('load',()=>{clearTimeout(t);res()},{once:true});fm.submit()});done(true)}
 catch(_){document.getElementById('msg').textContent=`Free audit request\nName: ${data.name}\nBusiness: ${data.business} (${data.type})\nCity: ${data.city||'-'}\nContact: ${data.contact}\nWebsite: ${data.website||'none yet'}\nWhat to fix: ${data.message||'-'}`;done(false)}});
 document.getElementById('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(document.getElementById('msg').textContent);e.target.textContent='Copied'}catch{e.target.textContent='Select the text above to copy'}});
 const fb=document.getElementById('owlFallback');fb.innerHTML=document.querySelector('.brand svg').outerHTML.replace('aria-hidden="true"','aria-hidden="true" style="width:60%;height:auto"');
