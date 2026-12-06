@@ -595,7 +595,7 @@ if(fine){
 }
 </script>
 <script type="module">
-import { createOwl } from './owl3d.js';
+import { createOwl } from './owl3d.js?v=3';
 const hero=createOwl(document.getElementById('owl'),{build:0,far:1});
 if(!hero){document.getElementById('owl').classList.add('owl--static');window.PWowlReady&&window.PWowlReady()}
 else{
