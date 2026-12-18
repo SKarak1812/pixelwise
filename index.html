@@ -127,6 +127,12 @@ img{display:block;max-width:100%}ul,ol{list-style:none}
 .tun__text b{font-weight:600;color:color-mix(in srgb,var(--paper) calc(var(--k) * 100%),var(--on-or))}
 @media(max-width:760px){.tun{height:340vh}.tun__ph{width:40vw!important}}
 
+/* ── client reviews (only shown when C.reviews has real entries) ── */
+.voices{background:var(--ink);padding:0 0 16vh}
+.voices__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(18px,3vw,40px)}
+.voice{border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:22px}
+.voice q{font-size:clamp(19px,1.6vw,24px);line-height:1.45;quotes:"\201C" "\201D"}
+.voice figcaption{color:var(--mute);font-size:15px}.voice figcaption b{display:block;color:inherit;opacity:.95}
 /* ── cases ── */
 .cases{background:var(--ink);padding:8vh 0 16vh}
 .cases__head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:56px}
@@ -325,11 +331,17 @@ img{display:block;max-width:100%}ul,ol{list-style:none}
 
 <section class="cases" id="work">
   <div class="wrap">
-    <div class="cases__head"><h2 class="display h2">Recent <em>builds</em></h2><p>Concept builds for fictional brands, made to show what a site can do beyond a template. Both are live, so open them on your phone too.</p></div>
+    <div class="cases__head"><h2 class="display h2">Recent <em>builds</em></h2><p>Concept builds for fictional brands, made to show what a site can do beyond a template. All eight are live, so open them on your phone too.</p></div>
     <div class="cases__grid" id="cases"></div>
   </div>
 </section>
 
+<section class="voices" id="reviews" hidden>
+  <div class="wrap">
+    <div class="cases__head"><h2 class="display h2">What clients <em>say</em></h2><p>Real words from people we have built for, shared with their permission.</p></div>
+    <div class="voices__grid" id="voices"></div>
+  </div>
+</section>
 <section class="svc" id="services">
   <div class="wrap">
     <h2 class="display h2">What we<br><em>build</em></h2>
@@ -424,8 +436,16 @@ img{display:block;max-width:100%}ul,ol{list-style:none}
 /* ───── content: every line of copy and data ───── */
 const C={
   statement:['Most small-business websites look fine and sell nothing.',{img:'work-dental-crown.webp',alt:'A 3D crown from one of our sites'},'We build ones people remember, that reply to every enquiry in under',{count:'02',unit:'minutes'},'and go live in',{count:'07',unit:'days.'}],
-  frames:[['work-dental.webp','Hale & Crown, home'],['work-store.webp','Nila & Neem, home'],['work-dental-crown.webp','3D crown, any shade'],['work-store-360.webp','360° product view'],['work-store-product.webp','Product page'],['work-dental-phone.webp','Dental lab on a phone'],['work-store-phone.webp','Store on a phone']],
-  cases:[{name:'Hale & Crown Dental Lab',url:'https://skarak1812.github.io/pixelwise-samples/dental/',img:'work-dental.webp',text:'A UK dental lab site where the crown is the hero: rotate it 360° and preview it in any shade, live in the browser.',tags:['3D crown, 7 shades','Case submission flow','Turnaround calculator']},
+  frames:[['work-saffron-sand.webp','Saffron & Sand, home'],['work-monsoon-atelier.webp','Monsoon Atelier, 360° bottle'],['work-tidewatch.webp','Tidewatch, orbit layout'],['work-halo-dental.webp','Halo Dental, dock hero'],['work-maison-kohl.webp','Maison Kohl, editorial split'],['work-creekside-homes.webp','Creekside Homes, card deck'],['work-dental.webp','Hale & Crown, home'],['work-store.webp','Nila & Neem, home'],['work-dental-crown.webp','3D crown, any shade'],['work-store-360.webp','360° product view'],['work-store-product.webp','Product page'],['work-dental-phone.webp','Dental lab on a phone'],['work-store-phone.webp','Store on a phone']],
+  /* Add real client reviews here, only with the client's permission: {quote:'…',name:'…',role:'…',business:'…',url:''} */
+  reviews:[],
+  cases:[{name:'Saffron & Sand desert camp',url:'https://skarak1812.github.io/pixelwise-samples/v2/saffron-sand/',img:'work-saffron-sand.webp',text:'A Dubai desert-camp site in our notched-hero layout: live 3D dunes, a real moon-phase card and an hour-by-hour night that follows your scroll.',tags:['Notched hero','Live 3D dunes','Sticky timeline']},
+         {name:'Monsoon Atelier perfume',url:'https://skarak1812.github.io/pixelwise-samples/v2/monsoon-atelier/',img:'work-monsoon-atelier.webp',text:'A perfume house in our bento-shelf layout. Drag or scroll to turn the bottle 360°, and switch scents with the 01-02-03 stepper.',tags:['360° 3D bottle','Bento shelf','Scent switcher']},
+         {name:'Maison Kohl salon',url:'https://skarak1812.github.io/pixelwise-samples/v2/maison-kohl/',img:'work-maison-kohl.webp',text:'A Jumeirah colour salon in a 60/40 editorial split, with a live hair-colour sculpture that changes shade as you tap.',tags:['Editorial split','Live colour shader','Stylist booking']},
+         {name:'Tidewatch smart watch',url:'https://skarak1812.github.io/pixelwise-samples/v2/tidewatch/',img:'work-tidewatch.webp',text:'A product page in our orbit layout: a 3D watch showing the real time, with features on a ring that turn it as you tap.',tags:['Orbit layout','3D watch, real time','Spec counters']},
+         {name:'Halo Dental clinic',url:'https://skarak1812.github.io/pixelwise-samples/v2/halo-dental/',img:'work-halo-dental.webp',text:'A Business Bay dental clinic with treatments in a floating dock. Each one shows its time in the chair and the next free slot.',tags:['Dock hero','3D tooth','Next-slot finder']},
+         {name:'Creekside Homes property',url:'https://skarak1812.github.io/pixelwise-samples/v2/creekside-homes/',img:'work-creekside-homes.webp',text:'A Dubai property agency where listings are a swipeable card deck, plus a 3D villa whose lights come on as you scroll.',tags:['Card deck','3D villa, day to night','Smart search']},
+         {name:'Hale & Crown Dental Lab',url:'https://skarak1812.github.io/pixelwise-samples/dental/',img:'work-dental.webp',text:'A UK dental lab site where the crown is the hero: rotate it 360° and preview it in any shade, live in the browser.',tags:['3D crown, 7 shades','Case submission flow','Turnaround calculator']},
          {name:'Nila & Neem store',url:'https://skarak1812.github.io/pixelwise-samples/store/',img:'work-store.webp',text:'A hand-block-print shop where every product has a 360° 3D view, with filters, stock levels and a working cart.',tags:['360° product views','Cart and stock','Next.js']}],
   services:[
     {id:'web',name:'Websites that convert',text:'Fast, mobile-first sites with one memorable moment, clear calls to action, WhatsApp buttons and enquiry forms that land in one place.',list:['Custom design, no templates','3D or motion hero','Enquiry form to your sheet or CRM'],stats:[['Days to launch','07'],['Pages in a launch site','05']],icon:['....OOOO....','..OOOOOOOO..','.OOWWOOWWOO.','.OOWWOOWWOO.','.OOOOOOOOOO.','.OOOOOOOOOO.','.OO......OO.','.OO......OO.','.OOOOOOOOOO.','....OOOO....','....OOOO....','..OOOOOOOO..']},
@@ -512,6 +532,9 @@ onFrame(()=>{const pin=$('#heroPin'),p=pinP($('#top'));window.PWhero=p;pin.style
       el.style.visibility='visible';el.style.opacity=(fi*fi*fo).toFixed(3);el.style.transform=`translate(-50%,-50%) translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotate(${it.rot}deg)`;el.style.zIndex=String(Math.round(q*100))})});
 }
 
+
+/* ───── reviews: hidden until there is at least one real one ───── */
+if(C.reviews&&C.reviews.length){const v=$('#reviews');v.hidden=false;$('#voices').innerHTML=C.reviews.map(r=>`<figure class="voice"><q>${r.quote}</q><figcaption><b>${r.name}</b>${r.role}, ${r.url?`<a href="${r.url}" rel="noopener">${r.business}</a>`:r.business}</figcaption></figure>`).join('')}
 /* ───── cases ───── */
 $('#cases').innerHTML=C.cases.map(c=>`<a class="case" href="${c.url}"><span class="case__img"><img src="${c.img}" alt="${c.name} homepage" loading="lazy" width="1200" height="685"><i class="br br--tl"></i><i class="br br--tr"></i><i class="br br--bl"></i><i class="br br--br"></i></span><span class="case__meta"><span class="case__name">${c.name}</span><span class="case__go">Open the live site →</span></span><p>${c.text}</p><span class="case__tags">${c.tags.map(t=>`<span>${t}</span>`).join('')}</span></a>`).join('');
 
